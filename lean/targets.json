@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065345-832A-RatherBalancedMultipartiteGPUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $r\\ge 1$ and $t\\ge 2$, let $G_{r,t}=K_{r,\\ldots,r}$ be the finite simple undirected complete $t$-partite graph with $r$ vertices in each part. Which pairs $(r,t)$ make the general position polynomial of $G_{r,t}$ unimodal?\n\nProve the following proposed classification. The polynomial is unimodal if and only if\n$$\nr\\le 2t+3 \\quad\\text{or}\\quad r^t+t\\binom{r}{t}\\le t\\binom{r}{t+1}.\n$$",
+          "title": "Unimodality of General Position Polynomials of Balanced Complete Multipartite Graphs (Rather)",
+          "value": "The classification would identify all part sizes and numbers of parts for which the general position coefficients are unimodal, by a binomial inequality in the two parameters."
+        },
+        "zh": {
+          "statement": "设 $r\\ge 1$ 与 $t\\ge 2$ 为整数，令 $G_{r,t}=K_{r,\\ldots,r}$ 表示每部有 $r$ 个顶点的有限无向简单完全 $t$ 部图。哪些数对 $(r,t)$ 使 $G_{r,t}$ 的一般位置多项式具有单峰性？\n\n证明以下候选判据。该多项式具有单峰性当且仅当\n$$\nr\\le 2t+3 \\quad\\text{或}\\quad r^t+t\\binom{r}{t}\\le t\\binom{r}{t+1}.\n$$",
+          "title": "Rather 关于平衡完全多部图一般位置多项式的单峰性分类问题",
+          "value": "这一分类用关于部数与每部顶点数的二项式系数不等式，刻画一般位置多项式具有单峰性的全部参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2603.06930v3, §4, final paragraph, printed and PDF p. 13, and §8, item 2, printed and PDF p. 29. The scope is the unimodality classification for pairs $(r,t)$ with $r\\ge 1$ and $t\\ge 2$.",
+        "path": "README.md",
+        "prior_credit": "Rather posed the classification and gave the coefficient formula in Example 3.5. Theorem 4.1 supplies unimodality for $1\\le r\\le 4$ and $t\\ge 2$. Section 4 gives $K_{8,8}$ as a nonunimodal example. The polynomial in Theorem 5.6(ii) agrees coefficientwise with Eq. (3.6) for $t=2$ and $r\\ge 2$, giving unimodality for that slice exactly when $r\\ne 8$. The binomial-inequality criterion is proposed in the Lean4Human formulation.",
+        "revision": "516172557894c987e26fa54710095aeee4170fd2",
+        "sha256": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a"
+      },
+      "state": "preparing",
+      "target_digest": "eeb9723caa7542f9f0e8176797ea2f7bf1c36408983c3cadf68016761799ce21"
+    }
+  }
 }
