@@ -24,6 +24,30 @@
           "value": "这一分类用关于部数与每部顶点数的二项式系数不等式，刻画一般位置多项式具有单峰性的全部参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The cutoff is max r t, and choose is zero when its lower argument exceeds its upper argument. The special branches at zero and one handle overlap between the two counting cases. The mode may be either endpoint, and weak comparisons permit plateaus and equality in the candidate test.",
+        "correspondence": {
+          "conclusion": "For each allowed pair the coefficient sequence is weakly unimodal if and only if at least one of the two displayed inequalities holds. Lean uses an equivalence with an inclusive disjunction, preserving both directions and every weak inequality.",
+          "correspondence": "The branches at indices zero and one count the empty set and singletons. For higher indices the two summands count sets with one vertex in each chosen part and sets contained in one part, respectively. The bounded peak and adjacent inequalities recover the finite chain in §1.",
+          "definitions": "The source defines general position by the absence of three distinct selected vertices in shortest-path betweenness and counts such sets by size. Example 3.5 specializes those counts to equal parts. The Lean definitions use those exact counts and test weak adjacent monotonicity through the degree.",
+          "hypotheses": "The graph is finite, simple, undirected and complete multipartite, with t parts and r vertices in each part. Equations (3.5) and (3.6) parameterize the family for r at least one and t at least two. Universal natural-number quantifiers with the same two lower bounds encode that integer domain.",
+          "reviewer": "site-review-2mBKMyimlueTVBGyWmDQO4nbccqQIAsjOvGBlnkPPVI",
+          "scope": "The manuscript and target cover the unimodality subquestion for the full balanced family with at least two nonempty parts. Rather supplied the question and the coefficient formula. The specific arithmetic characterization is the Lean4Human candidate.",
+          "source_statement": "Rather’s §4 final paragraph on page 13 asks exactly which pairs give unimodality or log-concavity. Section 8 item 2 on page 29 reiterates both classifications. This manuscript takes the unimodality question and explicitly labels its test as proposed."
+        },
+        "dependencies": "The coefficient correspondence uses the general position definition in §§1–2, Theorem 3.1 and Example 3.5, equations (3.5)–(3.6). The target imports Mathlib for Nat.choose and ordinary natural-number arithmetic and order. It encodes the proposed classification as a proposition.",
+        "domains": "The parameters, coefficient indices, mode index and coefficients are natural numbers. The bounds on the two parameters encode precisely the positive part sizes and at least two parts used here. Counting coefficients are compared with the same order as their real-number values in the paper.",
+        "evidence": {
+          "audit_sha256": "64df216e18a0c0be87c4ab50080bb802036a9fc121bf9ed1b18920ebf1c3f491",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8a0fb422f1a0938ac68ce7a317bfd085c2c4bbee8e87db1f7f98338913696d5f"
+        },
+        "nonvacuity": "At r = 1 and t = 2 the coefficients are 1, 2, 1 and the first alternative holds. The paper’s r = 8, t = 2 example has a strict descent followed by an ascent, with both arithmetic alternatives false. The instantiated domain and both outcomes of the test are therefore realized.",
+        "preparer": "site-publication-516172557894c987e26fa54710095aeee4170fd2",
+        "reviewer": "site-review-2mBKMyimlueTVBGyWmDQO4nbccqQIAsjOvGBlnkPPVI",
+        "source_sha256": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a",
+        "target_digest": "eeb9723caa7542f9f0e8176797ea2f7bf1c36408983c3cadf68016761799ce21"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "516172557894c987e26fa54710095aeee4170fd2",
         "sha256": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eeb9723caa7542f9f0e8176797ea2f7bf1c36408983c3cadf68016761799ce21"
     }
   }
