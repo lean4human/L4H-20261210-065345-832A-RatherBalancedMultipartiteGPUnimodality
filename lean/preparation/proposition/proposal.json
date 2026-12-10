@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $r\\ge 1$ and $t\\ge 2$, let $G_{r,t}=K_{r,\\ldots,r}$ be the finite simple undirected complete $t$-partite graph with $r$ vertices in each part.",
+      "id": "balanced-family",
+      "lean_fragment": "∀ r t : ℕ, 1 ≤ r → 2 ≤ t →\n    (RatherBalancedMultipartiteGP.IsUnimodal r t ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set is in general position if no member lies on a shortest path between two other distinct members. Let $\\alpha_k$ count the general position sets of size $k$ in $G_{r,t}$.",
+      "id": "general-position-counts",
+      "lean_fragment": "def RatherBalancedMultipartiteGP.coeff (r t k : ℕ) : ℕ :=\n  if k = 0 then 1\n  else if k = 1 then t * r\n  else Nat.choose t k * r ^ k + t * Nat.choose r k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $\\psi(G_{r,t};x)=\\sum_{k=0}^{d}\\alpha_k x^k$ with $d=\\max\\{r,t\\}$.",
+      "id": "generating-polynomial-degree",
+      "lean_fragment": "∃ m : ℕ, m ≤ max r t ∧\n    (∀ k : ℕ, k < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\alpha_0=1,\\qquad \\alpha_1=tr,\\qquad\n\\alpha_k=\\binom{t}{k}r^k+t\\binom{r}{k}\\quad (2\\le k\\le d),",
+      "id": "coefficient-formula",
+      "lean_fragment": "if k = 0 then 1\n  else if k = 1 then t * r\n  else Nat.choose t k * r ^ k + t * Nat.choose r k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $\\binom{n}{k}=0$ for $k>n$. The polynomial is unimodal if there is an integer $m$ with $0\\le m\\le d$ such that",
+      "id": "binomial-zero-convention",
+      "lean_fragment": "Nat.choose t k * r ^ k + t * Nat.choose r k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomial is unimodal if there is an integer $m$ with $0\\le m\\le d$ such that\n$$\n\\alpha_0\\le\\cdots\\le\\alpha_m\\ge\\cdots\\ge\\alpha_d.\n$$",
+      "id": "weak-unimodality",
+      "lean_fragment": "∃ m : ℕ, m ≤ max r t ∧\n    (∀ k : ℕ, k < m →\n      RatherBalancedMultipartiteGP.coeff r t k ≤ RatherBalancedMultipartiteGP.coeff r t (k + 1)) ∧\n    (∀ k : ℕ, m ≤ k → k < max r t →\n      RatherBalancedMultipartiteGP.coeff r t (k + 1) ≤ RatherBalancedMultipartiteGP.coeff r t k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following proposed classification. The polynomial is unimodal if and only if\n$$\nr\\le 2t+3 \\quad\\text{or}\\quad r^t+t\\binom{r}{t}\\le t\\binom{r}{t+1}.\n$$",
+      "id": "proposed-equivalence",
+      "lean_fragment": "∀ r t : ℕ, 1 ≤ r → 2 ≤ t →\n    (RatherBalancedMultipartiteGP.IsUnimodal r t ↔\n      r ≤ 2 * t + 3 ∨ r ^ t + t * Nat.choose r t ≤ t * Nat.choose r (t + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-516172557894c987e26fa54710095aeee4170fd2",
+  "reading": {
+    "en": {
+      "contribution": "The target specializes the paper’s general position polynomial to the explicit natural-number coefficient sequence and fixes a proposed necessary and sufficient condition for all permitted pairs. The source question becomes a proposition with both directions stated.",
+      "credit": "Bilal Ahmad Rather posed the classification in arXiv:2603.06930v3, §4 and §8 item 2, and established the coefficients in Example 3.5 and partial results in Theorems 4.1 and 5.6(ii). Lean4Human proposes the specific binomial-inequality criterion.",
+      "motivation": "Example 3.5 gives the complete coefficient sequence for balanced complete multipartite graphs. The examples on page 13 show that weak unimodality depends on the part size and number of parts, which motivates classifying all parameter pairs.",
+      "statement": "For integers $r\\ge 1$ and $t\\ge 2$, let $G_{r,t}=K_{r,\\ldots,r}$ be the finite simple undirected complete $t$-partite graph with $r$ vertices in each part. Which pairs $(r,t)$ make the general position polynomial of $G_{r,t}$ unimodal?\n\nProve the following proposed classification. The polynomial is unimodal if and only if\n$$\nr\\le 2t+3 \\quad\\text{or}\\quad r^t+t\\binom{r}{t}\\le t\\binom{r}{t+1}.\n$$",
+      "title": "Unimodality of General Position Polynomials of Balanced Complete Multipartite Graphs (Rather)"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数系数序列表达该图族的多项式，并把所求分类具体化为候选充要条件。对定义域内的每个参数对，目标同时要求必要性和充分性。",
+      "credit": "Bilal Ahmad Rather 在 arXiv:2603.06930v3 第 4 节末段及第 8 节第 2 项提出分类，在例 3.5 给出系数，并在定理 4.1 和定理 5.6(ii) 给出适用的部分结果。具体二项式不等式是 Lean4Human 的候选判据。",
+      "motivation": "论文例 3.5 给出平衡完全多部图的一般位置多项式系数，第 13 页的正反例说明单峰性依赖每部大小和部数，因此要确定全部满足条件的参数对。",
+      "statement": "设 $r\\ge 1$ 与 $t\\ge 2$ 为整数，令 $G_{r,t}=K_{r,\\ldots,r}$ 表示每部有 $r$ 个顶点的有限无向简单完全 $t$ 部图。哪些数对 $(r,t)$ 使 $G_{r,t}$ 的一般位置多项式具有单峰性？\n\n证明以下候选判据。该多项式具有单峰性当且仅当\n$$\nr\\le 2t+3 \\quad\\text{或}\\quad r^t+t\\binom{r}{t}\\le t\\binom{r}{t+1}.\n$$",
+      "title": "Rather 关于平衡完全多部图一般位置多项式的单峰性分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065345-832A-RatherBalancedMultipartiteGPUnimodality",
+  "review_scope": {
+    "boundary_cases": "The cutoff is max r t, and choose is zero when its lower argument exceeds its upper argument. The special branches at zero and one handle overlap between the two counting cases. The mode may be either endpoint, and weak comparisons permit plateaus and equality in the candidate test.",
+    "correspondence": {
+      "conclusion": "For each allowed pair the coefficient sequence is weakly unimodal if and only if at least one of the two displayed inequalities holds. Lean uses an equivalence with an inclusive disjunction, preserving both directions and every weak inequality.",
+      "correspondence": "The branches at indices zero and one count the empty set and singletons. For higher indices the two summands count sets with one vertex in each chosen part and sets contained in one part, respectively. The bounded peak and adjacent inequalities recover the finite chain in §1.",
+      "definitions": "The source defines general position by the absence of three distinct selected vertices in shortest-path betweenness and counts such sets by size. Example 3.5 specializes those counts to equal parts. The Lean definitions use those exact counts and test weak adjacent monotonicity through the degree.",
+      "hypotheses": "The graph is finite, simple, undirected and complete multipartite, with t parts and r vertices in each part. Equations (3.5) and (3.6) parameterize the family for r at least one and t at least two. Universal natural-number quantifiers with the same two lower bounds encode that integer domain.",
+      "reviewer": "site-review-2mBKMyimlueTVBGyWmDQO4nbccqQIAsjOvGBlnkPPVI",
+      "scope": "The manuscript and target cover the unimodality subquestion for the full balanced family with at least two nonempty parts. Rather supplied the question and the coefficient formula. The specific arithmetic characterization is the Lean4Human candidate.",
+      "source_statement": "Rather’s §4 final paragraph on page 13 asks exactly which pairs give unimodality or log-concavity. Section 8 item 2 on page 29 reiterates both classifications. This manuscript takes the unimodality question and explicitly labels its test as proposed."
+    },
+    "dependencies": "The coefficient correspondence uses the general position definition in §§1–2, Theorem 3.1 and Example 3.5, equations (3.5)–(3.6). The target imports Mathlib for Nat.choose and ordinary natural-number arithmetic and order. It encodes the proposed classification as a proposition.",
+    "domains": "The parameters, coefficient indices, mode index and coefficients are natural numbers. The bounds on the two parameters encode precisely the positive part sizes and at least two parts used here. Counting coefficients are compared with the same order as their real-number values in the paper.",
+    "nonvacuity": "At r = 1 and t = 2 the coefficients are 1, 2, 1 and the first alternative holds. The paper’s r = 8, t = 2 example has a strict descent followed by an ascent, with both arithmetic alternatives false. The instantiated domain and both outcomes of the test are therefore realized.",
+    "preparer": "site-publication-516172557894c987e26fa54710095aeee4170fd2",
+    "reviewer": "site-review-2mBKMyimlueTVBGyWmDQO4nbccqQIAsjOvGBlnkPPVI",
+    "source_sha256": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a",
+    "target_digest": "eeb9723caa7542f9f0e8176797ea2f7bf1c36408983c3cadf68016761799ce21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "arXiv:2603.06930v3, §4, final paragraph, printed and PDF p. 13, and §8, item 2, printed and PDF p. 29. The scope is the unimodality classification for pairs $(r,t)$ with $r\\ge 1$ and $t\\ge 2$.",
+    "path": "README.md",
+    "prior_credit": "Rather posed the classification and gave the coefficient formula in Example 3.5. Theorem 4.1 supplies unimodality for $1\\le r\\le 4$ and $t\\ge 2$. Section 4 gives $K_{8,8}$ as a nonunimodal example. The polynomial in Theorem 5.6(ii) agrees coefficientwise with Eq. (3.6) for $t=2$ and $r\\ge 2$, giving unimodality for that slice exactly when $r\\ne 8$. The binomial-inequality criterion is proposed in the Lean4Human formulation.",
+    "revision": "516172557894c987e26fa54710095aeee4170fd2",
+    "sha256": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a"
+  },
+  "source_digest": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a",
+  "sources": {
+    "README.md": {
+      "sha256": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The general position coefficients for t parts of size r, by Rather's (3.5). -/\ndef RatherBalancedMultipartiteGP.coeff (r t k : ℕ) : ℕ :=\n  if k = 0 then 1\n  else if k = 1 then t * r\n  else Nat.choose t k * r ^ k + t * Nat.choose r k\n\n/-- Weak increase up to a peak and weak decrease through the degree. -/\ndef RatherBalancedMultipartiteGP.IsUnimodal (r t : ℕ) : Prop :=\n  ∃ m : ℕ, m ≤ max r t ∧\n    (∀ k : ℕ, k < m →\n      RatherBalancedMultipartiteGP.coeff r t k ≤ RatherBalancedMultipartiteGP.coeff r t (k + 1)) ∧\n    (∀ k : ℕ, m ≤ k → k < max r t →\n      RatherBalancedMultipartiteGP.coeff r t (k + 1) ≤ RatherBalancedMultipartiteGP.coeff r t k)\n\n/-- A proposed binomial-inequality criterion for Rather's unimodality classification. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r t : ℕ, 1 ≤ r → 2 ≤ t →\n    (RatherBalancedMultipartiteGP.IsUnimodal r t ↔\n      r ≤ 2 * t + 3 ∨ r ^ t + t * Nat.choose r t ≤ t * Nat.choose r (t + 1))\n",
+    "state": "preparing",
+    "target_digest": "eeb9723caa7542f9f0e8176797ea2f7bf1c36408983c3cadf68016761799ce21"
+  },
+  "target_id": "proposition"
+}

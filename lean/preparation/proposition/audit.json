@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes r equal to one and t equal to two. A graph with one part lies outside this domain.",
+      "clause": "balanced-family",
+      "conclusion": "The ensuing equivalence is asserted for every permitted pair. Choosing a vertex labeling makes no difference to the coefficient count.",
+      "definitions": "The symbol G denotes a finite simple undirected complete multipartite graph with all t parts of size r. Its coefficients depend only on those sizes.",
+      "dependencies": "Example 3.5 fixes the equal part sizes and §4 uses the balanced complete family with t at least two.",
+      "hypotheses": "The two arrows impose the same lower bounds as the source graph family. In particular the graph is connected by edges between different nonempty parts.",
+      "nonvacuity": "The pair r = 1 and t = 2 gives K₂ and satisfies both lower bounds.",
+      "quantifiers": "The universal quantifiers bind every permitted pair, with r the common part size and t the part count.",
+      "scope_and_credit": "The arithmetic representation is for precisely Rather’s balanced complete graph family and uses the coefficients established in his paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and every singleton satisfy the no-three-distinct-vertices condition, so the corresponding coefficients are one and the vertex count.",
+      "clause": "general-position-counts",
+      "conclusion": "The coefficient function gives the number of those subsets, with the disjoint counting cases for sizes at least two supplied by Theorem 3.1.",
+      "definitions": "General position forbids a selected vertex between two other distinct selected vertices on any shortest path. Theorem 3.1 turns this condition into two finite counting cases.",
+      "dependencies": "Sections 1–2 supply the geodesic and counting definitions, and Theorem 3.1 with Example 3.5 identifies their values for this family.",
+      "hypotheses": "Every part is nonempty and all cross-part edges are present. Accordingly, distinct vertices in one part have distance two and cross-part vertices have distance one.",
+      "nonvacuity": "For instance all three subsets of K₂ of sizes zero or one are counted in their respective coefficients.",
+      "quantifiers": "For each allowed r and t, the coefficient function takes every natural index k and counts subsets of that size.",
+      "scope_and_credit": "The target uses the specialized coefficient formula established by Rather. Its carrier is the part-size pair, with the graph interpretation given by the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = t at least two there is a single largest index, which receives both disjoint contributions. At r = 1 the transversal reaches the degree.",
+      "clause": "generating-polynomial-degree",
+      "conclusion": "Lean uses the source degree to bound the peak and all tested comparisons of the corresponding coefficient sequence.",
+      "definitions": "The polynomial is the generating function of the general position counts. Its degree is max r t because a full part has size r and a transversal has size t.",
+      "dependencies": "Equation (3.6) explicitly terminates the generating sum at max r t, following the general position characterization of Theorem 3.1.",
+      "hypotheses": "Both a full part and a transversal exist because the parts all have positive size and there are at least two parts.",
+      "nonvacuity": "For r = 1 and t = 2 the polynomial is 1 + 2x + x² and its degree is the encoded maximum two.",
+      "quantifiers": "For each allowed parameter pair the polynomial runs from coefficient index zero to max r t inclusive.",
+      "scope_and_credit": "Rather’s degree and polynomial determine the sequence used in the target. The formal obligation depends only on that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The split at indices zero and one prevents counting a set twice. At r = t and k = t both contributions are valid and are added.",
+      "clause": "coefficient-formula",
+      "conclusion": "The Lean branches give one, then t times r, then the same two binomial contributions in the same order.",
+      "definitions": "The factor choose t k selects the parts and r to the power k selects one vertex in each. The other summand chooses one of t parts and a k-subset of that part.",
+      "dependencies": "Example 3.5 gives the higher coefficients in (3.5) and all coefficients in (3.6), using the subset description of Theorem 3.1.",
+      "hypotheses": "Every part has the same size r, so the factors are independent of the chosen part. At k at least two the two subset types are disjoint.",
+      "nonvacuity": "At r = 5 and t = 2 the quadratic coefficient is 25 + 20 = 45, matching the example on page 13.",
+      "quantifiers": "For each parameter pair, the first two branches apply at k = 0 and k = 1 and the sum applies at each k from 2 through d.",
+      "scope_and_credit": "The coefficient identity is Rather’s established result and is used here for the balanced unimodality subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If k exceeds both r and t then both contributions vanish. When k equals the respective upper argument the binomial coefficient is one.",
+      "clause": "binomial-zero-convention",
+      "conclusion": "The absent contribution is zero when k exceeds either capacity, which preserves the other contribution and the stated finite support.",
+      "definitions": "Nat.choose counts subsets of the indexed size and is zero if that size exceeds the size of the available set.",
+      "dependencies": "The Lean coefficient uses Mathlib Nat.choose, with the standard out-of-range value used in the paper’s coefficient regimes.",
+      "hypotheses": "The arguments of every binomial coefficient are natural numbers. Thus the same exceedance condition applies directly to both summands.",
+      "nonvacuity": "At r = 5, t = 2 and k = 3 the cross-part term vanishes and the within-part term is 20, as on page 13.",
+      "quantifiers": "The out-of-range convention concerns all natural upper and lower binomial arguments in the coefficient and criterion formulas.",
+      "scope_and_credit": "This is the standard binomial convention behind Example 3.5 and the frozen manuscript’s displayed coefficient formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial block is empty when the mode is zero and the terminal block is empty at the degree. Equal adjacent coefficients are permitted.",
+      "clause": "weak-unimodality",
+      "conclusion": "Before the mode the current coefficient is at most its successor. From the mode onward the successor is at most the current coefficient.",
+      "definitions": "Weak unimodality of the generating polynomial is weak unimodality of its coefficient sequence from index zero through its degree.",
+      "dependencies": "The weak chain is defined in §1, page 2. The degree bound follows from (3.6) and carries over to the last adjacent pair.",
+      "hypotheses": "The mode is a natural number at most max r t, which is exactly the manuscript’s nonnegative integer range.",
+      "nonvacuity": "The paper’s K₅,₅ example has a mode at index two. Its K₈,₈ example drops from 120 to 112 before rising to 140, excluding every mode.",
+      "quantifiers": "The predicate first chooses one mode. For all natural indices before that mode it requires a weak rise, and for all indices from the mode up to the last adjacent pair it requires a weak fall.",
+      "scope_and_credit": "The same weak unimodality used by Rather is tested over the full coefficient sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold includes r = 2t + 3, and equality is permitted in the binomial comparison. If r is at most t, the first alternative holds even though t + 1 lies above the degree.",
+      "clause": "proposed-equivalence",
+      "conclusion": "The Lean disjunction is inclusive, and the equivalence requires unimodality exactly when at least one alternative holds.",
+      "definitions": "The first alternative is the linear bound on part size. The second is the weak comparison of the coefficient at index t with the next coefficient when r exceeds t.",
+      "dependencies": "The alternative involving coefficients uses (3.5) at t and t + 1, using choose t t = 1 and choose t (t + 1) = 0.",
+      "hypotheses": "The equivalence has exactly the assumptions r at least one and t at least two. The displayed alternatives appear on its right-hand side.",
+      "nonvacuity": "For the examples on page 13, K₅,₅ satisfies the first alternative, while K₈,₈ fails both with 8 > 7 and 120 > 112.",
+      "quantifiers": "The equivalence is universally quantified over the two parameters with their manuscript bounds, so sufficiency and necessity are required at every pair.",
+      "scope_and_credit": "Rather asks for the classification in §4 and §8 item 2. The manuscript explicitly introduces this exact disjunction as the Lean4Human candidate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8a0fb422f1a0938ac68ce7a317bfd085c2c4bbee8e87db1f7f98338913696d5f",
+  "repository": "lean4human/L4H-20261210-065345-832A-RatherBalancedMultipartiteGPUnimodality",
+  "reviewer_operation": "site-review-2mBKMyimlueTVBGyWmDQO4nbccqQIAsjOvGBlnkPPVI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question in §4 (page 13), repeated in §8 item 2 (page 29), asks for every balanced parameter pair that gives unimodality. The proposed clauses cover the complete graph family and parameter bounds, the definition of counted sets, the generating polynomial and degree, all coefficient branches and the zero convention, weak unimodality, and both directions of the candidate classification. Sections 1–2, Theorem 3.1 and Example 3.5 anchor the translation from graphs to counts. The log-concavity classification is an independent subquestion, as K₅,₅ on page 13 distinguishes the two properties. The two arithmetic alternatives are credited to this manuscript. The paper supplies Theorem 4.1 for part sizes one through four and, by matching coefficients in Theorem 5.6(ii), the balanced bipartite case for r at least two.",
+  "source_digest": "587032659fa93d7847d2183b0b6fa498c3fcf11b69cbbbb71d261697ec78f45a",
+  "target_id": "proposition"
+}
